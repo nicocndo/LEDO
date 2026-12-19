@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledo │ The Art of the Barber</title>
+  <meta name="description" content="Ledo is a barbershop in Long Island City, Queens. Haircuts, shaves and shape-ups by Ledo and his team. Open seven days.">
+  <meta property="og:title" content="Ledo │ The Art of the Barber">
+  <meta property="og:description" content="Barbershop in Long Island City, Queens. Open seven days.">
+  <meta property="og:image" content="assets/img/shop-1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Ledo",
+    "slogan": "The Art of the Barber",
+    "telephone": "+1-718-482-9888",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5-46 50th Ave",
+      "addressLocality": "Long Island City",
+      "addressRegion": "NY",
+      "postalCode": "11101",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00" }
+    ],
+    "sameAs": ["https://instagram.com/ledobarbernyc", "https://www.facebook.com/ledobarbernyc"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="masthead__logo" href="#top" aria-label="Ledo, home">
+      <img src="assets/img/logo.png" alt="Ledo" width="750" height="402">
+    </a>
+    <nav class="masthead__nav" aria-label="Main">
+      <a href="#story">Our story</a>
+      <a href="#shop">The shop</a>
+      <a href="#faq">Questions</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="masthead__actions">
+      <a class="btn btn--ghost" href="tel:+17184829888">Call</a>
+      <!-- BOOKING_URL: replace every https://www.ledobarbernyc.com/book-now with the direct booking link (Booksy, Square, etc.) -->
+      <a class="btn" href="https://www.ledobarbernyc.com/book-now">Book online</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: full-bleed shop photo with oversized condensed type -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img class="hero__bg" src="assets/img/shop-1.jpg" width="1600" height="1066" alt="">
+      <div class="hero__inner">
+        <h1 id="hero-title" class="display">The art<br>of the barber</h1>
+        <div class="hero__foot">
+          <p class="hero__lede">Haircuts, shaves and shape-ups in Long Island City. Twenty years of craft, one chair at a time.</p>
+          <div class="hero__cta">
+            <a class="btn btn--large" href="https://www.ledobarbernyc.com/book-now">Book online</a>
+            <a class="btn btn--large btn--ghost" href="tel:+17184829888">Call 718-482-9888</a>
+          </div>
+          <p class="status" data-status>Open seven days</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story: overlapping photo pair + text -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story__photos">
+        <img class="story__photo story__photo--back" src="assets/img/shop-3.jpg" width="1600" height="1066" loading="lazy"
+             alt="Oak-framed mirrors and globe lamps along the shop's exposed brick wall.">
+        <img class="story__photo story__photo--front" src="assets/img/about-2.jpg" width="1066" height="1600" loading="lazy"
+             alt="Shaving creams and soaps on reclaimed wood shelves against brick.">
+      </div>
+      <div class="story__text">
+        <h2 class="display display--md" id="story-title">Meet Ledo</h2>
+        <p>Ledo has spent more than twenty years cutting hair, and still treats every appointment as the point of the job. Before he picks up the clippers he looks at the shape of your face, the way you dress and the mood you walked in with.</p>
+        <p>His chair has seen celebrities, politicians and people building businesses, along with the regulars from down the block. He likes hearing their stories as much as he likes the work.</p>
+        <blockquote class="quote">
+          <p>I try to make it feel like an experience, not merely just getting a haircut or shape up.</p>
+          <footer>Ledo</footer>
+        </blockquote>
+        <a class="btn" href="https://www.ledobarbernyc.com/book-now">Book with Ledo</a>
+      </div>
+    </section>
+
+    <!-- Bento: facts and photos in one grid -->
+    <section class="bento-wrap" aria-labelledby="bento-title">
+      <div class="section-head">
+        <h2 class="display display--md" id="bento-title">One shop.<br>One standard.</h2>
+        <p>New York moves fast. Inside the shop, the team slows down and focuses on what you need and how you want to look when you walk out.</p>
+      </div>
+      <div class="bento">
+        <figure class="tile tile--photo tile--a">
+          <img src="assets/img/shop-4.jpg" width="1600" height="1066" loading="lazy"
+               alt="Brown leather barber chairs on the shop's mosaic tile floor.">
+        </figure>
+        <div class="tile tile--fact tile--b">
+          <p class="fact"><span class="fact__num">20+</span><span class="fact__label">years behind the chair</span></p>
+        </div>
+        <div class="tile tile--fact tile--c">
+          <p class="fact"><span class="fact__num">7</span><span class="fact__label">days a week, from 10am</span></p>
+        </div>
+        <div class="tile tile--fact tile--d">
+          <p class="fact"><span class="fact__num">5+</span><span class="fact__label">We cut hair for clients age 5 and up</span></p>
+        </div>
+        <figure class="tile tile--photo tile--e">
+          <img src="assets/img/about-3.jpg" width="1600" height="1066" loading="lazy"
+               alt="Ledo business cards on a wooden tray.">
+        </figure>
+        <a class="tile tile--fact tile--link tile--f" href="https://www.google.com/maps/search/?api=1&amp;query=Ledo+Barber+5-46+50th+Ave+Long+Island+City+NY+11101">
+          <span class="tile__title">5-46 50th Ave</span>
+          <span>Hunters Point, Long Island City</span>
+          <span class="tile__go">Get directions</span>
+        </a>
+        <figure class="tile tile--photo tile--g">
+          <img src="assets/img/shop-6.jpg" width="1600" height="1066" loading="lazy"
+               alt="The oak front counter with shaving products on glass shelves.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Gallery: horizontal strip with counter -->
+    <section class="gallery" id="shop" aria-labelledby="gallery-title">
+      <div class="section-head section-head--row">
+        <h2 class="display display--md" id="gallery-title">Step inside</h2>
+        <div class="gallery__controls">
+          <p class="gallery__count" aria-live="polite"><span data-current>1</span> of <span data-total>6</span></p>
+          <button class="round-btn" type="button" data-prev aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="round-btn" type="button" data-next aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="gallery__strip" tabindex="0" aria-label="Photos of the shop">
+        <li><img src="assets/img/shop-5.jpg" width="1600" height="1066" loading="lazy" alt="The shop at night under the wooden skylight, with gold Ledo lettering on the front window."></li>
+        <li><img src="assets/img/about-1.jpg" width="1600" height="1066" loading="lazy" alt="The full floor: barber chairs, mirrors and the oak counter."></li>
+        <li><img src="assets/img/shop-2.jpg" width="1600" height="1066" loading="lazy" alt="A row of stations with oak mirrors against the slate-blue wall."></li>
+        <li><img src="assets/img/shop-3.jpg" width="1600" height="1066" loading="lazy" alt="Mirrors and globe lamps along the exposed brick wall."></li>
+        <li><img src="assets/img/shop-4.jpg" width="1600" height="1066" loading="lazy" alt="Leather chairs on the mosaic tile floor."></li>
+        <li><img src="assets/img/shop-6.jpg" width="1600" height="1066" loading="lazy" alt="The oak front counter."></li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 class="display display--md" id="faq-title">Good to know</h2>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary>How do I book an appointment?</summary>
+          <p>Book online any time, or call <a href="tel:+17184829888">718-482-9888</a> during opening hours.</p>
+        </details>
+        <details>
+          <summary>What are your hours?</summary>
+          <p>Monday to Friday 10am to 8pm, Saturday 10am to 7pm, and Sunday 10am to 6pm.</p>
+        </details>
+        <details>
+          <summary>Do you cut children's hair?</summary>
+          <p>Yes. We see clients from age 5 and up.</p>
+        </details>
+        <details>
+          <summary>Where is the shop?</summary>
+          <p>5-46 50th Ave, Long Island City, NY 11101. <a href="https://www.google.com/maps/search/?api=1&amp;query=Ledo+Barber+5-46+50th+Ave+Long+Island+City+NY+11101">Open it in Google Maps</a>.</p>
+        </details>
+        <details id="hiring">
+          <summary>Are you hiring?</summary>
+          <p>Yes. If you hold a NYC barber license and want a chair at Ledo, call <a href="tel:+17184829888">718-482-9888</a> or stop by and ask for Ledo.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing CTA: full-bleed photo -->
+    <section class="closer" id="visit" aria-labelledby="visit-title">
+      <img class="closer__bg" src="assets/img/shop-2.jpg" width="1600" height="1066" loading="lazy" alt="">
+      <div class="closer__inner">
+        <h2 class="display" id="visit-title">Reserve<br>your chair</h2>
+        <div class="closer__grid">
+          <div>
+            <address>5-46 50th Ave<br>Long Island City, NY 11101</address>
+            <div class="hero__cta">
+              <a class="btn btn--large" href="https://www.ledobarbernyc.com/book-now">Book online</a>
+              <a class="btn btn--large btn--ghost" href="tel:+17184829888">Call 718-482-9888</a>
+            </div>
+          </div>
+          <table class="hours">
+            <caption>Hours</caption>
+            <tbody>
+              <tr data-days="1,2,3,4,5"><th scope="row">Monday to Friday</th><td>10am to 8pm</td></tr>
+              <tr data-days="6"><th scope="row">Saturday</th><td>10am to 7pm</td></tr>
+              <tr data-days="0"><th scope="row">Sunday</th><td>10am to 6pm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <img src="assets/img/logo.png" alt="Ledo" width="750" height="402" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="#story">Our story</a>
+      <a href="#shop">The shop</a>
+      <a href="#faq">Questions</a>
+      <a href="#hiring">Hiring</a>
+    </nav>
+    <ul class="social">
+      <li><a href="https://instagram.com/ledobarbernyc">Instagram</a></li>
+      <li><a href="https://www.facebook.com/ledobarbernyc">Facebook</a></li>
+    </ul>
+    <p class="small">© <span data-year>2026</span> Ledo, Long Island City</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
