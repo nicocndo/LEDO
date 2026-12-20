@@ -40,15 +40,15 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="masthead">
-    <a class="masthead__logo" href="#top" aria-label="Ledo, home">
-      <img src="assets/img/logo.png" alt="Ledo" width="750" height="402">
-    </a>
     <nav class="masthead__nav" aria-label="Main">
       <a href="#story">Our story</a>
       <a href="#shop">The shop</a>
       <a href="#faq">Questions</a>
       <a href="#visit">Visit</a>
     </nav>
+    <a class="masthead__logo" href="#top" aria-label="Ledo, home">
+      <img src="assets/img/logo.png" alt="Ledo" width="750" height="402">
+    </a>
     <div class="masthead__actions">
       <a class="btn btn--ghost" href="tel:+17184829888">Call</a>
       <!-- BOOKING_URL: replace every https://www.ledobarbernyc.com/book-now with the direct booking link (Booksy, Square, etc.) -->
@@ -57,17 +57,13 @@
   </header>
 
   <main id="main">
-    <!-- Hero: full-bleed shop photo with oversized condensed type -->
+    <!-- Hero: full-bleed shop photo; the logo in the masthead is the headline, so the h1 is for screen readers and search -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <img class="hero__bg" src="assets/img/shop-1.jpg" width="1600" height="1066" alt="">
       <div class="hero__inner">
-        <h1 id="hero-title" class="display">The art<br>of the barber</h1>
+        <h1 id="hero-title" class="visually-hidden">Ledo barbershop in Long Island City</h1>
         <div class="hero__foot">
           <p class="hero__lede">Haircuts, shaves and shape-ups in Long Island City. Twenty years of craft, one chair at a time.</p>
-          <div class="hero__cta">
-            <a class="btn btn--large" href="https://www.ledobarbernyc.com/book-now">Book online</a>
-            <a class="btn btn--large btn--ghost" href="tel:+17184829888">Call 718-482-9888</a>
-          </div>
           <p class="status" data-status>Open seven days</p>
         </div>
       </div>
@@ -190,7 +186,7 @@
         <div class="closer__grid">
           <div>
             <address>5-46 50th Ave<br>Long Island City, NY 11101</address>
-            <div class="hero__cta">
+            <div class="closer__cta">
               <a class="btn btn--large" href="https://www.ledobarbernyc.com/book-now">Book online</a>
               <a class="btn btn--large btn--ghost" href="tel:+17184829888">Call 718-482-9888</a>
             </div>
