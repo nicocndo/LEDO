@@ -36,11 +36,11 @@
     }
   }
 
-  // Mobile bar: fills in once the big logo scrolls away; the button opens the menu.
-  var bar = document.querySelector("[data-mobile-bar]");
+  // Sticky bar: fills in once the big logo scrolls away; the button opens the menu.
+  var bar = document.querySelector("[data-site-bar]");
   if (bar) {
     var toggle = bar.querySelector("button");
-    var menu = document.getElementById("mobile-menu");
+    var menu = document.getElementById("site-menu");
     var setMenu = function (isOpen) {
       menu.hidden = !isOpen;
       toggle.setAttribute("aria-expanded", String(isOpen));
