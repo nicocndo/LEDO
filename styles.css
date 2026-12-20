@@ -101,9 +101,6 @@ a { color: var(--gold); text-underline-offset: 0.2em; }
 }
 /* Negative margins trim the transparent space built into logo.png */
 .masthead__logo img { width: var(--logo-w); margin: calc(var(--logo-w) * -0.11) 0 calc(var(--logo-w) * -0.07); filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6)); }
-.masthead__nav { display: flex; gap: 1.75rem; font-weight: 500; font-size: 0.95rem; }
-.masthead__nav a { color: var(--porcelain); text-decoration: none; }
-.masthead__nav a:hover { color: var(--gold); }
 .masthead__actions { display: flex; gap: 0.6rem; }
 /* Dark fill keeps "Call" readable over the bright ceiling lights */
 .masthead__actions .btn--ghost:not(:hover) { background: rgba(20, 18, 16, 0.72); }
@@ -131,7 +128,7 @@ a { color: var(--gold); text-underline-offset: 0.2em; }
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: calc(var(--logo-w) * 0.36 + 11rem) var(--gutter) clamp(2.5rem, 6vw, 4.5rem);
+  padding: calc(var(--logo-w) * 0.36 + 8rem) var(--gutter) clamp(2.5rem, 6vw, 4.5rem);
 }
 .hero__foot {
   display: grid;
@@ -391,7 +388,6 @@ address {
 
 /* ---------- Tablet ---------- */
 @media (max-width: 960px) {
-  .masthead__nav { display: none; }
   .story { grid-template-columns: minmax(0, 1fr); }
   .section-head { grid-template-columns: minmax(0, 1fr); }
   .section-head--row { grid-template-columns: minmax(0, 1fr) auto; }
