@@ -36,6 +36,28 @@
     }
   }
 
+  // Mobile bar: fills in once the big logo scrolls away; the button opens the menu.
+  var bar = document.querySelector("[data-mobile-bar]");
+  if (bar) {
+    var toggle = bar.querySelector("button");
+    var menu = document.getElementById("mobile-menu");
+    var setMenu = function (isOpen) {
+      menu.hidden = !isOpen;
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      bar.classList.toggle("is-open", isOpen);
+    };
+    bar.hidden = false;
+    toggle.addEventListener("click", function () { setMenu(menu.hidden); });
+    bar.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", function (e) { if (!bar.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) { setMenu(false); toggle.focus(); }
+    });
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle("is-scrolled", !entries[entries.length - 1].isIntersecting);
+    }).observe(document.querySelector(".masthead"));
+  }
+
   // Gallery: arrow buttons step one photo; the counter follows scrolling too.
   var strip = document.querySelector(".gallery__strip");
   if (strip) {
@@ -71,6 +93,38 @@
     next.addEventListener("click", function () { go(1); });
     strip.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
     update();
+  }
+
+  // Fade sections in as they scroll into view. To animate something new, add it to REVEAL.
+  var REVEAL = ".story__photo, .story__text > *, .section-head > *, .tile, .gallery__strip, .faq details, " +
+    ".closer__inner > h2, .closer__grid > *";
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var revealer = new IntersectionObserver(function (entries) {
+      var shown = 0;
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        if (entry.isIntersecting) {
+          // Items that arrive together follow one another
+          el.style.animationDelay = Math.min(shown++, 5) * 90 + "ms";
+          el.classList.add("is-in");
+        } else if (entry.boundingClientRect.bottom < 0) {
+          el.classList.remove("reveal");   // already scrolled past, e.g. after a reload mid-page
+        } else {
+          return;
+        }
+        revealer.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -60px 0px" });
+
+    document.querySelectorAll(REVEAL).forEach(function (el) {
+      el.classList.add("reveal");
+      el.addEventListener("animationend", function (e) {
+        if (e.target !== el) return;
+        el.classList.remove("reveal", "is-in");
+        el.style.animationDelay = "";
+      });
+      revealer.observe(el);
+    });
   }
 
   var year = document.querySelector("[data-year]");
