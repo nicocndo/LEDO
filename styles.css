@@ -17,7 +17,8 @@
   --max: 1280px;
   --measure: 36em;
   --radius: 14px;
-  --logo-w: clamp(300px, 32vw, 460px);
+  --logo-w: clamp(min(300px, 77vw), 32vw, 460px);   /* 77vw keeps it clear of the menu button on small phones */
+  --bar-h: 60px;
 }
 
 *,
@@ -104,6 +105,69 @@ a { color: var(--gold); text-underline-offset: 0.2em; }
 .masthead__actions { display: flex; gap: 0.6rem; }
 /* Dark fill keeps "Call" readable over the bright ceiling lights */
 .masthead__actions .btn--ghost:not(:hover) { background: rgba(20, 18, 16, 0.72); }
+
+/* ---------- Mobile bar and menu (shown at 960px and below) ---------- */
+.mobile-bar { display: none; }
+.mobile-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--bar-h);
+  padding: 0 0.75rem 0 var(--gutter);
+}
+/* Crops logo.png to the lettering; the tagline is unreadable at this size */
+.mobile-bar__logo { margin: 0 auto 0 -16px; }
+.mobile-bar__logo img { width: 124px; aspect-ratio: 750 / 262; object-fit: cover; object-position: 50% 42%; }
+.mobile-bar__book { padding: 0.75em 1.1em; font-size: 0.9rem; }
+.mobile-bar__toggle {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: 44px; height: 44px;
+  padding: 0;
+  background: rgba(20, 18, 16, 0.72);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.mobile-bar__toggle span { width: 22px; height: 2px; background: var(--porcelain); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+[aria-expanded="true"] > span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+[aria-expanded="true"] > span:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] > span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.mobile-bar__logo, .mobile-bar__book { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
+.mobile-bar.is-scrolled .mobile-bar__logo,
+.mobile-bar.is-open .mobile-bar__logo,
+.mobile-bar.is-scrolled:not(.is-open) .mobile-bar__book { visibility: visible; opacity: 1; }
+.mobile-bar.is-scrolled, .mobile-bar.is-open { background: var(--ink); box-shadow: 0 1px 0 var(--line); }
+
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--bar-h));
+  max-height: calc(100dvh - var(--bar-h));
+  overflow-y: auto;
+  padding: 0.25rem var(--gutter) 1.75rem;
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu > a {
+  padding: 0.5em 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--porcelain);
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu > a:hover { color: var(--gold); }
+.mobile-menu__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.mobile-menu__actions .btn { flex: 1 1 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bar *, .mobile-bar { transition: none; }
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -386,8 +450,35 @@ address {
 .social { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
 .small { font-size: 0.85rem; color: var(--muted); margin: 0 0 0 auto; }
 
+/* ---------- Motion ---------- */
+@keyframes fade-up { from { opacity: 0; translate: 0 28px; } }
+@keyframes settle { from { scale: 1.06; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* On load: the photo settles while the logo, buttons and intro fade in, in turn */
+  .hero__bg { animation: settle 2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .masthead__logo, .masthead__actions, .hero__foot { animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .masthead__logo { animation-delay: 0.1s; }
+  .masthead__actions { animation-delay: 0.3s; }
+  .hero__foot { animation-delay: 0.5s; }
+}
+/* On scroll: script.js adds .reveal, then .is-in when the element enters the screen, and cleans both up */
+@media screen {
+  .reveal { opacity: 0; }
+  .reveal.is-in { opacity: 1; animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 960px) {
+  html { scroll-padding-top: var(--bar-h); }
+  .mobile-bar:not([hidden]) {
+    display: block;
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    transition: background-color 0.2s;
+  }
+  /* Taps pass through the bar while it is see-through */
+  .mobile-bar:not(.is-scrolled, .is-open) { pointer-events: none; }
+  .mobile-bar__toggle { pointer-events: auto; }
   .story { grid-template-columns: minmax(0, 1fr); }
   .section-head { grid-template-columns: minmax(0, 1fr); }
   .section-head--row { grid-template-columns: minmax(0, 1fr) auto; }
