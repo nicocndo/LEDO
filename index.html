@@ -167,6 +167,26 @@
       </ul>
     </section>
 
+    <!-- Reviews: cards are built by script.js from reviews.js, plus live ones from /api/reviews -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title" data-reviews hidden>
+      <div class="section-head section-head--row">
+        <div>
+          <h2 class="display display--md" id="reviews-title">From the chair</h2>
+          <p class="reviews__note"><a href="https://maps.app.goo.gl/rMQt169JB9gBruEs5">Read all reviews on <span translate="no">Google Maps</span></a></p>
+        </div>
+        <div class="gallery__controls">
+          <button class="round-btn" type="button" data-prev aria-label="Previous review">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="round-btn" type="button" data-next aria-label="Next review">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="gallery__strip reviews__strip" tabindex="0" aria-label="Customer reviews"></ul>
+      <p class="reviews__live-note" data-live-note hidden>Outlined reviews come live from <span translate="no">Google Maps</span>: five-star only, most relevant first. Reviews aren't verified by Google, but Google checks for and removes fake content when it's identified.</p>
+    </section>
+
     <!-- FAQ -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="section-head">
@@ -237,6 +257,7 @@
     <p class="small">© <span data-year>2026</span> Ledo, Long Island City</p>
   </footer>
 
+  <script src="reviews.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
